@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account & Data - Arrow Puzzle</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5fb; color: #0f172a; margin: 0; padding: 24px 16px; line-height: 1.6; }
+    .card { max-width: 720px; margin: 0 auto; background: #ffffff; border-radius: 20px; padding: 32px; box-shadow: 0 10px 30px rgba(15, 29, 64, 0.08); border: 1px solid #e2e8f0; }
+    h1 { color: #dc2626; margin-top: 0; font-size: 26px; }
+    h2 { color: #0f1d40; margin-top: 24px; font-size: 18px; }
+    .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; margin: 14px 0; }
+    .warn { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; border-radius: 14px; padding: 16px; margin: 14px 0; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-top: 12px; color: #334155; }
+    input, textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; font-family: inherit; }
+    button { margin-top: 16px; width: 100%; padding: 14px; border: none; border-radius: 12px; background: #dc2626; color: #ffffff; font-size: 15px; font-weight: 800; cursor: pointer; }
+    button:hover { background: #b91c1c; }
+    a { color: #2563eb; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Arrow Puzzle — Account &amp; Data Deletion</h1>
+    <p><strong>App:</strong> Arrow Puzzle (<code>com.neatbit.arrowpuzzle</code>)<br />
+       <strong>Support:</strong> <a href="mailto:arrowmaster.support@gmail.com">arrowmaster.support@gmail.com</a></p>
+
+    <h2>Option 1: Delete Instantly Inside the App</h2>
+    <div class="box">
+      <ol style="margin: 0; padding-left: 20px;">
+        <li>Open <strong>Arrow Puzzle</strong> on your device.</li>
+        <li>Tap the <strong>Menu (☰)</strong> icon at the top-left of the Home screen.</li>
+        <li>Tap <strong>Save your progress</strong>.</li>
+        <li>Tap <strong>Delete Account &amp; Data</strong> and confirm.</li>
+      </ol>
+      <p style="margin-bottom: 0; font-size: 13px; color: #475569;"><em>Note: Re-authentication with Google may be requested for security before permanent deletion.</em></p>
+    </div>
+
+    <h2>Option 2: Request Deletion via Web (If You Uninstalled the App)</h2>
+    <p>If you no longer have the app installed, fill out the form below or email <a href="mailto:arrowmaster.support@gmail.com">arrowmaster.support@gmail.com</a> from your registered Google email address. Requests are verified and processed within <strong>7 business days</strong>.</p>
+
+    <div class="box">
+      <form onsubmit="submitDeletionRequest(event)">
+        <label for="email">Registered Google Account Email *</label>
+        <input type="email" id="email" required placeholder="yourname@gmail.com" />
+
+        <label for="customId">Custom User ID or Player Name (Optional)</label>
+        <input type="text" id="customId" placeholder="e.g. @player_123" />
+
+        <label for="reason">Additional Notes (Optional)</label>
+        <textarea id="reason" rows="3" placeholder="Please delete my Arrow Puzzle account and all associated data."></textarea>
+
+        <button type="submit">Request Permanent Account Deletion</button>
+      </form>
+    </div>
+
+    <h2>What Data Is Deleted vs. Retained</h2>
+    <div class="warn">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li><strong>Permanently Deleted:</strong> Your Firebase Authentication account, email, name, profile photo reference, Custom User ID, saved levels, stars, coins, boosters, leaderboard entry, and FCM push token.</li>
+        <li><strong>Retained Only Where Required:</strong> Google Play purchase receipts/financial records are retained by Google Play as required for tax, billing, and fraud compliance. Anonymous/aggregated crash or analytics metrics not linked to your deleted identity may remain.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function submitDeletionRequest(e) {
+      e.preventDefault();
+      var email = document.getElementById('email').value.trim();
+      var customId = document.getElementById('customId').value.trim();
+      var reason = document.getElementById('reason').value.trim();
+      var subject = encodeURIComponent('Account Deletion Request - Arrow Puzzle (com.neatbit.arrowpuzzle)');
+      var body = encodeURIComponent(
+        'Hello Arrow Puzzle Support,\n\n' +
+        'I request permanent deletion of my Arrow Puzzle account and all associated user data.\n\n' +
+        'App Name: Arrow Puzzle\n' +
+        'App Package: com.neatbit.arrowpuzzle\n' +
+        'Registered Email: ' + email + '\n' +
+        'Custom User ID / Player Name: ' + (customId || 'N/A') + '\n' +
+        'Notes: ' + (reason || 'Delete account & data') + '\n'
+      );
+      window.location.href = 'mailto:arrowmaster.support@gmail.com?subject=' + subject + '&body=' + body;
+    }
+  </script>
+</body>
+</html>
